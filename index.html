@@ -1,0 +1,1021 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Pinksy — Murder Mystery 2 scripts and a universal hub. Copy the loadstring in one tap." />
+  <meta name="theme-color" content="#08060c" />
+  <meta property="og:title" content="Pinksy — MM2 scripts" />
+  <meta property="og:description" content="Murder Mystery 2 script catalog. Copy a loadstring and run it." />
+  <meta property="og:type" content="website" />
+  <title>Pinksy — MM2 scripts</title>
+  <link rel="icon" type="image/svg+xml" href="favicon.svg?v=5" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      color-scheme: dark;
+      --bg: #08060c;
+      --panel: #120c1a;
+      --panel-2: #1a1026;
+      --ink: #f7eefb;
+      --muted: #a390b4;
+      --accent: #ff2e88;
+      --accent-2: #b14bff;
+      --line: #2a1c39;
+      --line-2: #3d2a52;
+      --radius: 16px;
+      --maxw: 1120px;
+      --glow: 0 0 28px rgba(255, 46, 136, 0.32);
+    }
+
+    * { box-sizing: border-box; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      color: var(--ink);
+      background:
+        radial-gradient(720px 460px at 82% -8%, rgba(255, 46, 136, 0.22), transparent 70%),
+        radial-gradient(760px 520px at -6% 6%, rgba(177, 75, 255, 0.18), transparent 70%),
+        var(--bg);
+      font-family: "Manrope", system-ui, -apple-system, "Segoe UI", sans-serif;
+      font-size: 16px;
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      pointer-events: none;
+      background-image:
+        linear-gradient(rgba(255, 255, 255, 0.028) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255, 255, 255, 0.028) 1px, transparent 1px);
+      background-size: 46px 46px;
+      mask-image: radial-gradient(circle at 50% 0%, #000 20%, transparent 78%);
+    }
+
+    a { color: inherit; text-decoration: none; }
+    button, input { font: inherit; }
+    button { border: 0; cursor: pointer; }
+    [hidden] { display: none !important; }
+
+    .icon {
+      width: 1.2em;
+      height: 1.2em;
+      fill: none;
+      stroke: currentColor;
+      stroke-width: 2;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+      flex: none;
+    }
+
+    :focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+
+    .wrap { position: relative; z-index: 1; width: min(var(--maxw), calc(100% - 40px)); margin: 0 auto; }
+
+    /* ---------- top bar ---------- */
+    .bar {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      border-bottom: 1px solid var(--line);
+      background: rgba(8, 6, 12, 0.82);
+      backdrop-filter: blur(14px);
+    }
+
+    .bar-inner { display: flex; align-items: center; gap: 18px; min-height: 66px; }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 1.3rem;
+      font-weight: 800;
+      letter-spacing: -0.04em;
+    }
+
+    .mark {
+      display: grid;
+      width: 32px;
+      height: 32px;
+      place-items: center;
+      border-radius: 10px;
+      background: linear-gradient(160deg, #ff62a6, #e0156f 60%, #a3199c);
+      color: #fff;
+      font-size: 1.15rem;
+      font-weight: 800;
+      box-shadow: var(--glow);
+    }
+
+    .bar nav { display: flex; gap: 2px; margin-left: auto; }
+
+    .bar nav a {
+      padding: 8px 12px;
+      border-radius: 9px;
+      color: var(--muted);
+      font-size: 0.9rem;
+      font-weight: 700;
+    }
+
+    .bar nav a:hover { color: var(--ink); background: var(--panel-2); }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      min-height: 44px;
+      padding: 0 18px;
+      border-radius: 11px;
+      background: linear-gradient(180deg, #ff4d9d, #dd1268);
+      color: #fff;
+      font-size: 0.9rem;
+      font-weight: 800;
+      letter-spacing: -0.01em;
+      box-shadow: 0 0 0 1px rgba(255, 138, 190, 0.45) inset, 0 6px 22px rgba(255, 46, 136, 0.3);
+      transition: transform 0.14s ease, box-shadow 0.14s ease, filter 0.14s ease;
+    }
+
+    .btn:hover { filter: brightness(1.08); transform: translateY(-1px); box-shadow: 0 0 0 1px rgba(255, 170, 210, 0.6) inset, 0 10px 30px rgba(255, 46, 136, 0.45); }
+    .btn:active { transform: translateY(1px); }
+
+    .btn.ghost {
+      background: rgba(255, 255, 255, 0.03);
+      color: var(--ink);
+      box-shadow: 0 0 0 1px var(--line-2) inset;
+    }
+
+    .btn.ghost:hover { background: rgba(255, 46, 136, 0.1); box-shadow: 0 0 0 1px var(--accent) inset, var(--glow); }
+
+    .btn.done { background: linear-gradient(180deg, #4dffb0, #12b374); color: #04140d; box-shadow: 0 0 0 1px #7dffc8 inset, 0 6px 22px rgba(77, 255, 176, 0.35); }
+
+    #saved { min-height: 38px; padding: 0 12px; font-size: 0.84rem; margin-left: auto; }
+    #saved[aria-pressed="true"] { background: rgba(255, 46, 136, 0.16); box-shadow: 0 0 0 1px var(--accent) inset; }
+    #saved .icon { color: #ff7ab8; }
+    #savedCount { font: 600 .76rem "JetBrains Mono", monospace; }
+    [aria-pressed="true"] .heart { fill: currentColor; }
+
+    /* ---------- hero ---------- */
+    .hero {
+      display: grid;
+      grid-template-columns: 1.3fr 1fr;
+      gap: 18px;
+      align-items: center;
+      padding: 34px 0 26px;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 14px;
+      padding: 5px 11px 5px 9px;
+      border: 1px solid var(--line-2);
+      border-radius: 999px;
+      background: rgba(255, 46, 136, 0.08);
+      color: #ff8dbf;
+      font: 600 .72rem "JetBrains Mono", monospace;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+    }
+
+    .eyebrow .icon { width: 15px; height: 15px; }
+
+    .hero h1 {
+      margin: 0;
+      font-size: clamp(2.6rem, 6.6vw, 4.9rem);
+      line-height: 1.02;
+      letter-spacing: -0.055em;
+      font-weight: 800;
+      background: linear-gradient(180deg, #fff 30%, #ffa8cd 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      text-shadow: 0 0 46px rgba(255, 46, 136, 0.4);
+    }
+
+    .hero h1 span {
+      display: inline-block;
+      background: linear-gradient(100deg, #ff2e88, #ff7ab8 45%, #c56bff);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      filter: drop-shadow(0 0 22px rgba(255, 46, 136, 0.55));
+    }
+
+    .hero p { max-width: 44ch; margin: 18px 0 0; color: var(--muted); font-size: 1rem; font-weight: 600; }
+
+    .hero-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 24px; }
+    .hero-art { width: 100%; height: auto; max-height: 300px; object-fit: contain; filter: drop-shadow(0 18px 44px rgba(255, 46, 136, 0.28)); }
+
+    /* ---------- sections ---------- */
+    section { scroll-margin-top: 90px; }
+    #scripts { padding: 30px 0 40px; scroll-margin-top: 70px; }
+
+    .head { display: flex; align-items: center; gap: 12px; margin-bottom: 18px; }
+
+    .head h2 { margin: 0; font-size: clamp(1.3rem, 2.6vw, 1.8rem); letter-spacing: -0.03em; font-weight: 800; }
+
+    .head .count {
+      padding: 3px 9px;
+      border-radius: 7px;
+      border: 1px solid var(--line-2);
+      background: var(--panel-2);
+      color: #ff9ec8;
+      font: 600 .82rem "JetBrains Mono", monospace;
+    }
+
+    /* featured */
+    .featured {
+      position: relative;
+      display: grid;
+      grid-template-columns: auto 1fr auto;
+      gap: 20px;
+      align-items: center;
+      padding: 20px 26px 20px 22px;
+      border: 1px solid #4a2a44;
+      border-radius: var(--radius);
+      background:
+        radial-gradient(420px 200px at 4% 120%, rgba(255, 46, 136, 0.28), transparent 70%),
+        linear-gradient(120deg, #1c1024, #150c1e 60%, #1a0f22);
+      box-shadow: 0 0 0 1px rgba(255, 46, 136, 0.12) inset, 0 18px 50px rgba(255, 46, 136, 0.14);
+      overflow: hidden;
+    }
+
+    .featured::after {
+      content: "";
+      position: absolute;
+      inset: -60% -20% auto auto;
+      width: 320px;
+      height: 320px;
+      background: radial-gradient(circle, rgba(255, 46, 136, 0.35), transparent 65%);
+      pointer-events: none;
+    }
+
+    .featured .tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      color: #ff8dbf;
+      font: 600 .72rem "JetBrains Mono", monospace;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+    }
+
+    .featured h2 { margin: 4px 0 0; font-size: clamp(1.3rem, 2.6vw, 1.7rem); line-height: 1.2; letter-spacing: -0.035em; font-weight: 800; }
+    .featured .art { width: 70px; height: 70px; transform: rotate(-6deg); }
+
+    /* toolbar */
+    .search {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      width: min(30%, 280px);
+      padding: 0 12px;
+      border: 1px solid var(--line-2);
+      border-radius: 11px;
+      background: var(--panel);
+      color: var(--muted);
+    }
+
+    .search:focus-within { border-color: var(--accent); box-shadow: var(--glow); }
+
+    .search input {
+      flex: 1;
+      min-width: 0;
+      height: 42px;
+      border: 0;
+      outline: none;
+      background: transparent;
+      color: var(--ink);
+      font-size: 0.9rem;
+      font-weight: 600;
+    }
+
+    .search input::placeholder { color: #7e6b90; }
+
+    .chips { display: flex; gap: 6px; margin-left: auto; }
+
+    .chip {
+      padding: 7px 13px;
+      border: 1px solid var(--line-2);
+      border-radius: 999px;
+      background: transparent;
+      color: var(--muted);
+      font-size: 0.82rem;
+      font-weight: 800;
+      transition: background 0.14s ease, color 0.14s ease, border-color 0.14s ease;
+    }
+
+    .chip:hover { border-color: var(--accent); color: #ff9ec8; }
+    .chip[aria-pressed="true"] { background: var(--accent); border-color: var(--accent); color: #fff; box-shadow: var(--glow); }
+
+    /* cards */
+    .grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+
+    .card {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      padding: 18px;
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      background: linear-gradient(180deg, #150e20, #100a18);
+      cursor: pointer;
+      transition: border-color 0.16s ease, transform 0.16s ease, box-shadow 0.16s ease;
+    }
+
+    .card:hover, .card:focus-within {
+      transform: translateY(-3px);
+      border-color: #6a3a63;
+      box-shadow: 0 16px 40px rgba(0, 0, 0, 0.5), 0 0 0 1px rgba(255, 46, 136, 0.18) inset;
+    }
+
+    .card-top { display: flex; align-items: center; gap: 13px; margin-bottom: 14px; }
+
+    .art {
+      display: block;
+      width: 54px;
+      height: 54px;
+      padding: 6px;
+      flex: none;
+      background: var(--tint);
+      border: 1px solid var(--line-2);
+      border-radius: 13px;
+      stroke: var(--ink);
+      stroke-linejoin: round;
+      stroke-linecap: round;
+      stroke-width: 2.1;
+    }
+
+    .num { color: var(--muted); font: 600 .68rem "JetBrains Mono", monospace; text-transform: uppercase; letter-spacing: .06em; }
+    .num b { color: #ff7ab8; }
+
+    .card h3 { margin: 3px 0 0; font-size: 1.18rem; line-height: 1.28; letter-spacing: -0.02em; font-weight: 800; overflow-wrap: anywhere; }
+
+    .favorite {
+      position: relative;
+      z-index: 1;
+      display: grid;
+      place-items: center;
+      margin-left: auto;
+      width: 38px;
+      height: 38px;
+      flex: none;
+      border: 1px solid var(--line-2);
+      background: rgba(255, 255, 255, 0.03);
+      border-radius: 11px;
+      color: var(--muted);
+    }
+
+    .favorite:hover, .favorite[aria-pressed="true"] { color: #ff5c9f; border-color: var(--accent); background: rgba(255, 46, 136, 0.14); }
+
+    .card p { margin: 0 0 12px; color: var(--muted); font-size: 0.9rem; font-weight: 600; line-height: 1.6; overflow-wrap: anywhere; }
+
+    .tags { display: flex; flex-wrap: wrap; gap: 5px; margin-bottom: 14px; }
+
+    .tags span {
+      padding: 3px 8px;
+      border-radius: 6px;
+      border: 1px solid #3a2748;
+      background: rgba(177, 75, 255, 0.1);
+      color: #d3b0ff;
+      font-size: 0.72rem;
+      font-weight: 800;
+    }
+
+    .badges { display: flex; gap: 5px; margin-bottom: 12px; }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 3px 8px;
+      border: 1px solid;
+      border-radius: 6px;
+      font: 600 .66rem "JetBrains Mono", monospace;
+      letter-spacing: .04em;
+      text-transform: uppercase;
+    }
+
+    .badge::before { content: ""; width: 5px; height: 5px; border-radius: 50%; background: currentColor; box-shadow: 0 0 8px currentColor; }
+
+    .badge.working { color: #4dffb0; border-color: #1d5f45; background: rgba(77, 255, 176, 0.09); }
+    .badge.updated { color: #c9a4ff; border-color: #3b2a5c; background: rgba(177, 75, 255, 0.1); }
+
+    .card-actions { display: flex; gap: 8px; margin-top: auto; }
+
+    .card-actions .btn { flex: 1; min-height: 40px; font-size: .85rem; }
+
+    .preview {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 0 12px;
+      min-height: 40px;
+      border: 1px solid var(--line-2);
+      border-radius: 11px;
+      color: var(--muted);
+      font-size: .82rem;
+      font-weight: 800;
+      transition: color .14s ease, border-color .14s ease;
+    }
+
+    .preview:hover { color: var(--ink); border-color: var(--accent); }
+
+    /* how to */
+    .how { padding: 10px 0 44px; }
+
+    .how ol {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 14px;
+      margin: 0;
+      padding: 0;
+      list-style: none;
+      counter-reset: step;
+    }
+
+    .how li {
+      counter-increment: step;
+      padding: 16px 18px;
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      background: var(--panel);
+      color: var(--muted);
+      font-size: .92rem;
+      font-weight: 600;
+    }
+
+    .how li::before {
+      content: "0" counter(step);
+      display: block;
+      margin-bottom: 8px;
+      color: var(--accent);
+      font: 600 1.1rem "JetBrains Mono", monospace;
+    }
+
+    .how li b { display: block; margin-bottom: 3px; color: var(--ink); font-size: .98rem; }
+
+    .how .note { margin: 14px 0 0; color: #7e6b90; font-size: .82rem; font-weight: 600; }
+
+    /* footer */
+    footer {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+      padding: 24px 0 40px;
+      border-top: 1px solid var(--line);
+      color: var(--muted);
+      font-size: 0.84rem;
+      font-weight: 700;
+    }
+
+    footer .mark { width: 26px; height: 26px; font-size: .8rem; border-radius: 8px; box-shadow: none; }
+    footer .right { margin-left: auto; }
+
+    /* preview */
+    body:has(dialog[open]) { overflow: hidden; }
+    dialog::backdrop { background: rgba(4, 2, 8, 0.72); backdrop-filter: blur(6px); }
+    dialog {
+      width: min(520px, calc(100% - 28px));
+      max-height: calc(100vh - 36px);
+      overflow: auto;
+      padding: 0;
+      color: var(--ink);
+      border: 1px solid #57305a;
+      border-radius: var(--radius);
+      background: linear-gradient(180deg, #170f22, #0e0916);
+      box-shadow: 0 30px 90px rgba(0, 0, 0, .7), 0 0 0 1px rgba(255, 46, 136, .12) inset;
+    }
+
+    .modal-card { padding: 22px; }
+    .modal-head { display: flex; align-items: flex-start; justify-content: space-between; margin-bottom: 16px; }
+    .modal-head .art { height: 68px; width: 68px; }
+    dialog h2 { margin: 4px 0 12px; letter-spacing: -.04em; }
+    dialog p { color: var(--muted); font-weight: 600; margin: 14px 0 18px; }
+    dialog .badges { margin-bottom: 14px; }
+
+    .code {
+      margin: 0;
+      border: 1px solid var(--line-2);
+      border-radius: 12px;
+      background: #0a0710;
+      overflow: hidden;
+    }
+
+    .code-head {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 12px;
+      border-bottom: 1px solid var(--line);
+      color: #ff8dbf;
+      font: 600 .7rem "JetBrains Mono", monospace;
+      letter-spacing: .1em;
+      text-transform: uppercase;
+    }
+
+    .code pre {
+      margin: 0;
+      padding: 14px 12px;
+      overflow-x: auto;
+      color: #ffd9ea;
+      font: 600 .78rem/1.6 "JetBrains Mono", monospace;
+      white-space: pre-wrap;
+      overflow-wrap: anywhere;
+      user-select: all;
+    }
+
+    .code .btn { width: calc(100% - 20px); margin: 0 10px 10px; }
+
+    .empty {
+      padding: 26px;
+      border: 1px dashed var(--line-2);
+      border-radius: var(--radius);
+      color: var(--muted);
+      font-weight: 700;
+      text-align: center;
+    }
+
+    .empty p { margin: 0 0 14px; }
+
+    @media (max-width: 880px) {
+      .head { flex-wrap: wrap; }
+      .chips { order: 1; width: 100%; margin-left: 0; }
+      .search { width: 44%; margin-left: auto; }
+      .card { padding: 15px; }
+      .card h3 { font-size: 1.05rem; }
+      .card .art { width: 46px; height: 46px; }
+      .how ol { grid-template-columns: 1fr; }
+    }
+
+    @media (max-width: 710px) {
+      .grid { grid-template-columns: 1fr; }
+      .featured { gap: 14px; padding: 16px; }
+      .featured .art { width: 54px; height: 54px; }
+    }
+
+    @media (max-width: 590px) {
+      .wrap { width: calc(100% - 26px); }
+      .bar-inner { min-height: 60px; gap: 10px; }
+      .bar nav { display: none; }
+      #saved { margin-left: auto; }
+      .hero { grid-template-columns: 1fr; text-align: center; padding: 18px 0 26px; gap: 4px; }
+      .hero-art { grid-row: 1; height: clamp(140px, 40vw, 190px); }
+      .hero h1 { font-size: clamp(2.2rem, 11.5vw, 3.4rem); }
+      .hero p { margin: 14px auto 0; max-width: 36ch; font-size: .9rem; }
+      .hero-actions { justify-content: center; }
+      .search { width: 100%; }
+      .chip { flex: auto; padding-inline: 6px; }
+      .featured { grid-template-columns: auto 1fr; }
+      .featured .btn { grid-column: 1 / -1; }
+      footer .right { width: 100%; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      * { transition-duration: 0.001ms !important; animation-duration: 0.001ms !important; }
+      html { scroll-behavior: auto; }
+    }
+  </style>
+</head>
+<body>
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+    <symbol id="heart" viewBox="0 0 24 24"><path d="M20.5 5.5a5.4 5.4 0 0 0-7.6 0l-.9 1-.9-1a5.4 5.4 0 0 0-7.6 7.7l8.5 8 8.5-8a5.5 5.5 0 0 0 0-7.7Z"/></symbol>
+    <symbol id="arrow" viewBox="0 0 24 24"><path d="M6 18 18 6M6 6h12v12"/></symbol>
+    <symbol id="spark" viewBox="0 0 24 24"><path d="M10 3q1 9 9 10-8 1-9 9-1-8-8-9 7-1 8-10Zm9-2v6m-3-3h6"/></symbol>
+    <symbol id="tree" viewBox="0 0 48 48">
+      <path fill="#ffbd81" d="M20 33h8v11h-8z"/>
+      <path fill="#46c594" d="m24 6 12 14h-5l9 10h-6l8 9H6l8-9H8l9-10h-5z"/>
+      <path fill="#ffe275" d="m24 2 2.4 4.4 5 .8-3.5 3.6.7 5-4.6-2.2-4.6 2.2.7-5-3.5-3.6 5-.8Z"/>
+      <g stroke-width="1.5" fill="#ff81b5"><circle cx="20" cy="23" r="2.6"/><circle cx="29" cy="28" r="2.6" fill="#ffee9a"/><circle cx="18" cy="34" r="2.6"/></g>
+    </symbol>
+    <symbol id="pulse" viewBox="0 0 48 48">
+      <path fill="#ff5e9d" d="M24 42C18 36 4 27 4 17 4 4 18 3 24 12 30 3 44 4 44 17c0 10-14 19-20 25Z"/>
+      <path fill="none" stroke="white" stroke-width="3" d="M10 16q1-5 6-5"/>
+      <path d="M3 25h13l4-6 5 12 4-9 3 3h13" fill="none" stroke-width="3"/>
+    </symbol>
+    <symbol id="lightning" viewBox="0 0 48 48">
+      <path fill="#ffdf65" d="M27 3H16L7 28h13l-4 17 26-29H28l6-13z"/>
+      <path d="m20 8-5 13" stroke="white" stroke-width="3.5"/>
+    </symbol>
+    <symbol id="cube" viewBox="0 0 48 48">
+      <path d="m24 3 19 10v21L24 45 5 34V13Z" fill="#b69bff"/>
+      <path d="M5 13 24 3l19 10-19 11Z" fill="#f4e9ff"/>
+      <path d="M24 24v21L5 34V13Z" fill="#d7bffa"/>
+      <path d="m13 9 19 11v8l5-3v-8L18 6Z" fill="#ffcf69" stroke-width="1.6"/>
+    </symbol>
+    <symbol id="star" viewBox="0 0 48 48">
+      <path fill="#ffd362" d="M21.5 5q2.5-5 5 0l5 10 11 1.5q5 1 1.6 4.7l-8 8 2 11q.8 5-4 2.5L24 37.5l-10.1 5.2q-4.8 2.5-4-2.5l2-11-8-8Q.5 17.5 5.5 16.5l11-1.5Z"/>
+      <path d="M17 23v3m14-3v3m-10 3q3 4 6 0" fill="none"/>
+    </symbol>
+    <symbol id="frost" viewBox="0 0 48 48">
+      <path d="M24 3v42M17 7l7 7 7-7M17 41l7-7 7 7M6 13l36 22M6 35l36-22M6 22l9-3-1-10M34 39l-1-10 9-3M6 26l9 3-1 10M34 9l-1 10 9 3" stroke-width="3" fill="none"/>
+      <path fill="white" d="m24 16 7 4v8l-7 4-7-4v-8Z"/>
+    </symbol>
+    <symbol id="globe" viewBox="0 0 48 48">
+      <circle cx="24" cy="24" r="20" fill="#8bbaff"/>
+      <ellipse cx="24" cy="24" rx="9" ry="20" fill="#b4dcff"/>
+      <path d="M4 24h40M8 12q16 7 32 0M8 36q16-7 32 0" fill="none"/>
+    </symbol>
+  </svg>
+
+  <header class="bar">
+    <div class="wrap bar-inner">
+      <a class="brand" href="#top" aria-label="Pinksy — home"><span class="mark" aria-hidden="true">P</span> Pinksy</a>
+      <nav aria-label="Sections">
+        <a href="#featured">Top</a>
+        <a href="#scripts" data-library>Scripts</a>
+        <a href="#how">How to run</a>
+      </nav>
+      <button id="saved" class="btn ghost" type="button" aria-pressed="false" aria-controls="grid">
+        <svg class="icon heart" aria-hidden="true"><use href="#heart"/></svg> Saved <span id="savedCount">0</span>
+      </button>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="hero" id="top">
+      <div>
+        <span class="eyebrow">
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m7 6-6 6 6 6m10-12 6 6-6 6M14 3l-4 18"/></svg>
+          Murder Mystery 2
+        </span>
+        <h1>Pinksy <span>Scripts</span></h1>
+        <p>MM2 scripts and a universal hub. Hit Copy, paste into your executor — and you're in.</p>
+        <div class="hero-actions">
+          <a href="#scripts" class="btn" data-library>Browse scripts <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v16m-7-7 7 7 7-7"/></svg></a>
+          <button class="btn ghost" id="pick" type="button">
+            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><g transform="rotate(15 12 12)"><rect x="3" y="3" width="18" height="18" rx="4"/><path stroke-width="3" d="M8 8h.01M16 8h.01M8 16h.01M16 16h.01M12 12h.01"/></g></svg>
+            Random pick
+          </button>
+        </div>
+      </div>
+      <img class="hero-art" src="computer.svg" width="500" height="330" alt="" />
+    </section>
+
+    <section class="featured" id="featured" aria-labelledby="featuredName">
+      <svg class="art" aria-hidden="true"><use/></svg>
+      <div>
+        <span class="tag"><svg class="icon" aria-hidden="true"><use href="#spark"/></svg>Featured this week</span>
+        <h2 id="featuredName"></h2>
+      </div>
+      <a class="btn" id="featuredPreview"><span>Open</span><svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></a>
+    </section>
+
+    <section id="scripts">
+      <div class="head">
+        <h2 id="listTitle">All scripts</h2>
+        <span class="count" id="resultCount" aria-live="polite"></span>
+        <div class="chips" role="group" aria-label="Filter scripts">
+          <button class="chip" type="button" data-filter="all">All</button>
+          <button class="chip" type="button" data-filter="popular">Popular</button>
+          <button class="chip" type="button" data-filter="new">New</button>
+          <button class="chip" type="button" data-filter="mobile">Mobile</button>
+        </div>
+        <label class="search">
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="7.5"/><path d="m16 16 5 5"/></svg>
+          <input id="searchInput" type="search" placeholder="Search…" aria-label="Search by number, title, game or tag" autocomplete="off" />
+        </label>
+      </div>
+
+      <div id="grid" class="grid"></div>
+      <div id="empty" class="empty" hidden>
+        <p></p>
+        <button class="btn ghost" type="button" data-library>Show all</button>
+      </div>
+    </section>
+
+    <section class="how" id="how" aria-labelledby="howTitle">
+      <div class="head"><h2 id="howTitle">How to run</h2></div>
+      <ol>
+        <li><b>Open your executor</b>Any Roblox injector on PC: Wave, Delta, Solara.</li>
+        <li><b>Launch MM2</b>Join the game and hit Inject in your executor.</li>
+        <li><b>Paste the loadstring</b>Copy the code from a card, paste it into the console and press Execute.</li>
+      </ol>
+      <p class="note">You need an executor: loadstring won't work in the mobile Roblox app. Not affiliated with Roblox.</p>
+    </section>
+  </main>
+
+  <footer class="wrap">
+    <span class="mark" aria-hidden="true">P</span>
+    <span>Pinksy — scripts for Roblox</span>
+    <span class="right">Not affiliated with Roblox</span>
+  </footer>
+
+  <dialog id="modal" aria-labelledby="modalTitle" aria-describedby="modalText">
+    <div class="modal-card">
+      <div class="modal-head">
+        <svg class="art" aria-hidden="true"><use/></svg>
+        <button id="closeModal" class="favorite" type="button" aria-label="Close" autofocus><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg></button>
+      </div>
+      <div class="num"></div>
+      <h2 id="modalTitle"></h2>
+      <div class="badges"></div>
+      <div class="tags"></div>
+      <p id="modalText"></p>
+      <div class="code">
+        <div class="code-head">
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m7 6-6 6 6 6m10-12 6 6-6 6"/></svg>
+          Loadstring
+        </div>
+        <pre><code id="codeText"></code></pre>
+        <button id="copyCode" class="btn" type="button" aria-live="polite">Copy loadstring</button>
+      </div>
+    </div>
+  </dialog>
+
+  <script>
+    const scripts = [
+      {
+        id: "mm2-xmas-autofarm",
+        loadstring: 'loadstring(game:HttpGet("https://pastefy.app/nKk5Dfol/raw"))()',
+        name: "MM2 Xmas Autofarm",
+        art: "tree", tint: "rgba(70,197,148,.16)",
+        status: "working", updated: "2d",
+        filters: ["new"],
+        tags: ["Christmas", "Event"],
+        detail: "Winter event script for Murder Mystery 2: grabs holiday collectibles and seasonal rewards.",
+        featured: true
+      },
+      {
+        id: "mm2-pulse-hub",
+        loadstring: 'loadstring(game:HttpGet("https://pastefy.app/FZaqlHmQ/raw"))()',
+        name: "MM2 Pulse Hub",
+        art: "pulse", tint: "rgba(255,46,136,.16)",
+        status: "working", updated: "4d",
+        filters: ["popular", "mobile"],
+        tags: ["Hub", "Mobile"],
+        detail: "Compact MM2 menu with touch controls and quick buttons built for small screens."
+      },
+      {
+        id: "mm2-overdrive",
+        loadstring: 'loadstring(game:HttpGet("https://pastefy.app/vJq74kUj/raw"))()',
+        name: "MM2 Overdrive",
+        art: "lightning", tint: "rgba(177,75,255,.18)",
+        status: "working", updated: "1w",
+        filters: ["popular"],
+        tags: ["Interface", "Shortcuts"],
+        detail: "Desktop interface for MM2 with hotkeys and a quick settings panel."
+      },
+      {
+        id: "mm2-spawner",
+        loadstring: 'loadstring(game:HttpGet("https://pastefy.app/j2udJI5I/raw"))()',
+        name: "MM2 Spawner",
+        art: "cube", tint: "rgba(255,207,105,.16)",
+        status: "working", updated: "3d",
+        filters: ["new"],
+        tags: ["Items", "Collection"],
+        detail: "Browse MM2 collectible items by name and rarity in one list."
+      },
+      {
+        id: "mm2-starpets-exploit",
+        loadstring: 'loadstring(game:HttpGet("https://pastefy.app/1tDFXMtE/raw"))()',
+        name: "MM2 StarPets Exploit",
+        art: "star", tint: "rgba(255,211,98,.18)",
+        status: "working", updated: "6d",
+        filters: ["new"],
+        tags: ["StarPets", "Godly"],
+        detail: "Script for StarPets and working with Godly-tier items."
+      },
+      {
+        id: "mm2-freeze-trade",
+        loadstring: 'loadstring(game:HttpGet("https://pastefy.app/UHtvK5XM/raw"))()',
+        name: "MM2 Freeze Trade",
+        art: "frost", tint: "rgba(139,186,255,.18)",
+        status: "working", updated: "2w",
+        filters: ["popular"],
+        tags: ["Trade", "Inventory"],
+        detail: "If the trade screen freezes, cancel the trade, check both inventories and try again."
+      },
+      {
+        id: "universal-hub",
+        loadstring: 'loadstring(game:HttpGet("https://pastefy.app/Vscqrvou/raw"))()',
+        name: "Universal Hub",
+        place: "Any game",
+        art: "globe", tint: "rgba(139,186,255,.16)",
+        status: "working", updated: "5d",
+        filters: ["mobile"],
+        tags: ["Universal", "Mobile"],
+        detail: "All-purpose Roblox menu with one layout for phones and tablets."
+      }
+    ].map((script, index) => ({ place: "Murder Mystery 2", number: String(index + 1).padStart(2, "0"), ...script }));
+
+    const grid = document.querySelector("#grid");
+    const empty = document.querySelector("#empty");
+    const searchInput = document.querySelector("#searchInput");
+    const resultCount = document.querySelector("#resultCount");
+    const savedButton = document.querySelector("#saved");
+    const chips = document.querySelectorAll(".chip");
+    const modal = document.querySelector("#modal");
+    const codeText = document.querySelector("#codeText");
+    const copyCode = document.querySelector("#copyCode");
+    const featured = scripts.find(script => script.featured) || scripts[0];
+    const storageKey = "pinksy.saved";
+
+    let filter = "all";
+    let savedOnly = false;
+    const saved = new Set();
+    try {
+      const ids = JSON.parse(localStorage.getItem(storageKey));
+      if (Array.isArray(ids)) scripts.forEach(({ id }) => { if (ids.includes(id)) saved.add(id); });
+    } catch { /* Favorites still work without storage. */ }
+
+    function setArt(parent, script) {
+      const art = parent.querySelector(".art");
+      art.style.setProperty("--tint", script.tint);
+      art.querySelector("use").setAttribute("href", `#${script.art}`);
+    }
+
+    function fillBadges(parent, script) {
+      parent.querySelector(".badges").replaceChildren(...[
+        ["working", "Working"],
+        ["updated", `Updated ${script.updated}`]
+      ].map(([kind, text]) => {
+        const badge = document.createElement("span");
+        badge.className = `badge ${kind}`;
+        badge.textContent = text;
+        return badge;
+      }));
+    }
+
+    function setDetails(parent, script) {
+      setArt(parent, script);
+      fillBadges(parent, script);
+      const number = document.createElement("b");
+      number.textContent = script.number;
+      parent.querySelector(".num").replaceChildren(number, ` / ${script.place}`);
+      parent.querySelector(".tags").replaceChildren(...script.tags.map(tag => {
+        const span = document.createElement("span");
+        span.textContent = tag;
+        return span;
+      }));
+      parent.querySelector("p").textContent = script.detail;
+    }
+
+    function flash(button, label = "Copied") {
+      if (!button.dataset.original) button.dataset.original = button.textContent.trim();
+      clearTimeout(button.resetTimer);
+      button.classList.add("done");
+      button.textContent = label;
+      button.resetTimer = setTimeout(() => {
+        button.classList.remove("done");
+        button.textContent = button.dataset.original;
+      }, 1600);
+    }
+
+    async function copyLoadstring(script, button) {
+      try {
+        await navigator.clipboard.writeText(script.loadstring);
+        flash(button);
+      } catch {
+        const area = document.createElement("textarea");
+        area.value = script.loadstring;
+        area.style.position = "fixed";
+        area.style.top = "-100px";
+        document.body.append(area);
+        area.select();
+        let ok = false;
+        try { ok = document.execCommand("copy"); } catch { /* Manual selection stays available. */ }
+        area.remove();
+        if (ok) flash(button);
+        else flash(button, "Copy manually");
+      }
+    }
+
+    setArt(document.querySelector("#featured"), featured);
+    document.querySelector("#featuredName").textContent = featured.name;
+    const featuredLink = document.querySelector("#featuredPreview");
+    featuredLink.href = `#${featured.id}`;
+    featuredLink.setAttribute("aria-label", `Open ${featured.name}`);
+
+    const cards = scripts.map(script => {
+      const card = document.createElement("article");
+      card.className = "card";
+      card.innerHTML = `
+        <div class="card-top">
+          <svg class="art" aria-hidden="true"><use/></svg>
+          <div><div class="num"></div><h3></h3></div>
+          <button type="button" class="favorite" aria-label="Save"><svg class="icon heart" aria-hidden="true"><use href="#heart"/></svg></button>
+        </div>
+        <div class="badges"></div>
+        <p></p>
+        <div class="tags"></div>
+        <div class="card-actions">
+          <button type="button" class="btn copy">Copy</button>
+          <a class="preview">Preview <svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></a>
+        </div>`;
+      setDetails(card, script);
+      card.querySelector("h3").textContent = script.name;
+      const link = card.querySelector(".preview");
+      link.href = `#${script.id}`;
+      link.setAttribute("aria-label", `Open ${script.name}`);
+      const heart = card.querySelector("button.favorite");
+      heart.setAttribute("aria-label", `Save ${script.name}`);
+      heart.addEventListener("click", () => {
+        if (saved.has(script.id)) saved.delete(script.id);
+        else saved.add(script.id);
+        try { localStorage.setItem(storageKey, JSON.stringify([...saved])); } catch {}
+        apply();
+        if (card.hidden) savedButton.focus({ preventScroll: true });
+      });
+      const copyBtn = card.querySelector(".copy");
+      copyBtn.setAttribute("aria-label", `Copy loadstring for ${script.name}`);
+      copyBtn.addEventListener("click", () => copyLoadstring(script, copyBtn));
+      card.addEventListener("click", event => {
+        if (event.target.closest("button, a")) return;
+        location.hash = script.id;
+      });
+      grid.append(card);
+      const keywords = [script.number, script.name, script.place, ...script.tags, ...script.filters].join(" ").toLowerCase();
+      return { card, heart, script, keywords };
+    });
+
+    function apply() {
+      const words = searchInput.value.trim().toLowerCase().split(/\s+/);
+      let visible = 0;
+      cards.forEach(({ card, heart, script, keywords }) => {
+        const hasHeart = saved.has(script.id);
+        heart.setAttribute("aria-pressed", hasHeart);
+        card.hidden = (savedOnly && !hasHeart) || (filter !== "all" && !script.filters.includes(filter)) ||
+          !words.every(word => keywords.includes(word));
+        if (!card.hidden) visible++;
+      });
+      chips.forEach(chip => chip.setAttribute("aria-pressed", chip.dataset.filter === filter));
+      savedButton.setAttribute("aria-pressed", savedOnly);
+      document.querySelector("#savedCount").textContent = saved.size;
+      document.querySelector("#listTitle").textContent = savedOnly ? "Saved scripts" : "All scripts";
+      resultCount.textContent = visible;
+      empty.hidden = visible > 0;
+      empty.querySelector("p").textContent = savedOnly && !saved.size
+        ? "Nothing saved yet. Tap a heart to add a card."
+        : "No scripts match that search and filter.";
+    }
+
+    function showLibrary(onlySaved) {
+      savedOnly = onlySaved;
+      filter = "all";
+      searchInput.value = "";
+      apply();
+      document.querySelector("#scripts").scrollIntoView();
+    }
+
+    chips.forEach(chip => chip.addEventListener("click", () => {
+      filter = chip.dataset.filter;
+      apply();
+    }));
+    savedButton.addEventListener("click", () => showLibrary(!savedOnly));
+    document.querySelectorAll("[data-library]").forEach(link => link.addEventListener("click", () => showLibrary(false)));
+    searchInput.addEventListener("input", apply);
+    apply();
+
+    // A preview opens only for a catalog id; the visitor's file path never leaks.
+    const currentScript = () => scripts.find(script => `#${script.id}` === location.hash);
+    let fromLibrary = false;
+    function syncPreview() {
+      const script = currentScript();
+      if (!script) {
+        modal.close();
+        return;
+      }
+      setDetails(modal, script);
+      document.querySelector("#modalTitle").textContent = script.name;
+      codeText.textContent = script.loadstring;
+      clearTimeout(copyCode.resetTimer);
+      copyCode.textContent = "Copy loadstring";
+      copyCode.classList.remove("done");
+      if (!modal.open) modal.showModal();
+    }
+
+    window.addEventListener("hashchange", () => {
+      fromLibrary = true;
+      syncPreview();
+    });
+    document.querySelector("#pick").addEventListener("click", () => {
+      location.hash = scripts[Math.floor(Math.random() * scripts.length)].id;
+    });
+    document.querySelector("#closeModal").addEventListener("click", () => modal.close());
+    modal.addEventListener("click", event => { if (event.target === modal) modal.close(); });
+    modal.addEventListener("close", () => {
+      if (modal.open || !currentScript()) return;
+      if (fromLibrary) history.back();
+      else history.replaceState(null, "", location.href.split("#")[0]);
+    });
+
+    copyCode.addEventListener("click", () => {
+      const script = currentScript();
+      if (script) copyLoadstring(script, copyCode);
+    });
+    syncPreview();
+  </script>
+</body>
+</html>
